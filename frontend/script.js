@@ -6,7 +6,10 @@ const taskList = $("task-list");
 let tasks = [];
 
 // ---------- Data functions (talk to the Flask API) ----------
-const API_URL = "http://127.0.0.1:5000/api/tasks";
+const API_URL =
+  location.hostname === "localhost" || location.hostname === "127.0.0.1"
+    ? "http://127.0.0.1:5000/api/tasks"
+    : "https://student-task-manager-1whe.onrender.com/api/tasks";
 
 async function request(url, options = {}) {
   let response;
